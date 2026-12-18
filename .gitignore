@@ -6,3 +6,4 @@ data/index/
 .env
 .pytest_cache/
 jmeter.log
+tests/load/results/*.jtl
