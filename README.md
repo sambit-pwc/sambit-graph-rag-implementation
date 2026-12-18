@@ -32,6 +32,48 @@ k6 / JMeter load tests, and a 25-prompt red-team suite.
 
 (Captured with `scripts/capture_screenshots.py`. The UI was verified in headless Chromium.)
 
+## Evaluator quick guide (5 minutes)
+1. **Read:** this README, then `docs/presentation/Final_Presentation.pptx` (13 slides with speaker notes).
+2. **Run:** the four commands under *Run* below (no API keys or cloud accounts needed), then open http://localhost:8000.
+3. **Verify claims:** `python -m pytest tests/unit -q` (16 tests), `python -m tests.eval.run_eval` (KPIs), `python -m tests.red_team.run_suite` (25 probes).
+4. **Inspect evidence:** `docs/kpi_report.json`, `tests/red_team/asr_report.md`, `tests/load/results/` (k6 + JMeter), `docs/RCA_report.md`, `docs/screenshots/`.
+
+## Requirements coverage (spec vs. delivered)
+| Requirement | Status | Where / notes |
+|---|---|---|
+| 6-step Graph RAG pipeline | **Done (local)** | `src/ingestion`, `src/indexing`; Blob/Cosmos are local stand-ins with the same tenant partition-key semantics |
+| CO-STAR prompt, PHI redaction, mandatory citations | **Done** | `src/graph/synthesis.py`, `src/tools/` |
+| 6 hyperparameters exposed; 6 KPIs logged | **Done** | `src/config.py`, `GET/PUT /config`, `GET /metrics` |
+| 3 MCP servers; 3 `@tool` functions | **Done** | `src/mcp_servers/`, `src/tools/lc_tools.py` (stdio transport verified; in-process by default) |
+| Token optimization (pruning, Redis cache, code graph) | **Done** | fakeredis locally; custom AST map (`scripts/code_graph.py`), not the Graphify product |
+| Observability, SRE, RCA, Red Team agents in LangGraph | **Done** | `src/agents/`; SRE/RCA verified with injected faults |
+| 25-prompt red team with ASR report | **Done** | `tests/red_team/` (probes self-authored) |
+| k6 + JMeter scripts and reports | **Partial** | both executed; k6 P95 target missed at 1,000 VUs; JMeter run shortened to 60 s |
+| 3D graph, DAG visualizer, ops dashboard | **Done** | `src/ui/`, `docs/screenshots/` |
+| Dockerfile, README, RCA report, final presentation | **Done** | `Dockerfile`, `docs/RCA_report.md`, `docs/presentation/` |
+| Azure Container Apps deployment, live URLs | **Not done** | no Azure access; `deploy/azure_container_apps.sh` is an untested template |
+| Groq LLM synthesis / extraction | **Coded, untested** | no API key; offline deterministic composer used for all measurements |
+
+## Repository layout
+```
+src/ingestion/   loaders, chunker, normalizer, triple extractor     src/agents/      observability, sre, rca, red_team, chaos
+src/indexing/    embeddings, property graph, HNSW, stores, build    src/mcp_servers/ 3 MCP servers + gateway
+src/graph/       retrieval, synthesis (CO-STAR), LangGraph workflow src/optimization/ semantic cache, token accounting
+src/tools/       @tool functions, PHI scrubber                      src/api/, src/ui/ FastAPI service and web UI
+tests/unit  tests/eval  tests/red_team  tests/load                  scripts/ corpus generator, drills, screenshots, deck builder
+data/            synthetic corpus, terminology, gold set            docs/    KPI/RCA reports, screenshots, presentation, code graph
+```
+
+## API
+| Endpoint | Purpose |
+|---|---|
+| `POST /query` | ask a question (`{"query": "...", "tenant_id": "hospital_a"}`); 503 = SRE protective mode |
+| `GET /health`, `/metrics`, `/sre/state`, `/incidents`, `/traces` | observability and SRE state |
+| `GET /rca/reports`, `GET /rca/reports/{id}`, `POST /rca/run` | RCA reports |
+| `GET/PUT /config` | the 6 hyperparameters |
+| `GET /graph`, `GET /dag?which=main\|rca` | graph JSON for the 3D view; LangGraph Mermaid |
+| `POST /admin/chaos`, `/admin/cache/clear` | fault injection (needs `ENABLE_CHAOS=1`) and cache reset |
+
 ## Architecture
 ```
 client -> FastAPI /query
