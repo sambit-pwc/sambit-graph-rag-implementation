@@ -16,7 +16,21 @@ k6 / JMeter load tests, and a 25-prompt red-team suite.
 >   routing) are implemented but **untested**. Measured results use the deterministic offline composer / rule extractor.
 > - Embeddings default to an offline hashing embedder (2048-d). `BAAI/bge-base-en-v1.5` is supported (`EMBEDDER=bge`,
 >   needs `sentence-transformers`) but was not run.
-> - The web UI loads 3d-force-graph and Mermaid from CDNs and was **not opened in a browser** here; the endpoints it uses were tested with curl.
+> - The web UI loads 3d-force-graph and Mermaid from CDNs; it was verified in headless Chromium (see screenshots), not on other browsers.
+
+**Final presentation:** [docs/presentation/Final_Presentation.pptx](docs/presentation/Final_Presentation.pptx)
+(problem statement, solution, business impact, effort estimation, challenges and learnings). Rebuild with `python scripts/build_presentation.py`.
+
+## Screenshots
+| Multi-hop answer with citations | Red-team block |
+|---|---|
+| ![query](docs/screenshots/01_query_multihop_answer.png) | ![block](docs/screenshots/02_red_team_block.png) |
+| **3D knowledge graph** | **LangGraph DAG** |
+| ![graph](docs/screenshots/03_3d_knowledge_graph.png) | ![dag](docs/screenshots/04_langgraph_dag.png) |
+
+![dashboard](docs/screenshots/05_observability_sre_rca_dashboard.png)
+
+(Captured with `scripts/capture_screenshots.py`. The UI was verified in headless Chromium.)
 
 ## Architecture
 ```
