@@ -1,0 +1,22 @@
+{
+  "resourceType": "MedicationKnowledge",
+  "id": "mk-apixaban",
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "1364430",
+        "display": "apixaban"
+      }
+    ]
+  },
+  "synonym": [
+    "Eliquis"
+  ],
+  "relatedMedicationKnowledge": [],
+  "x-statements": [
+    "apixaban is metabolized by CYP3A4.",
+    "apixaban requires dose adjustment in chronic kidney disease stage 3.",
+    "apixaban requires prior authorization under prior authorization policy PA-APIX-01."
+  ]
+}

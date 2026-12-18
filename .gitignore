@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+var/
+data/index/
+.env
+.pytest_cache/
+jmeter.log

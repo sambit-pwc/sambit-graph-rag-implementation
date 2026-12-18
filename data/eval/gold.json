@@ -1,0 +1,443 @@
+[
+ {
+  "id": "Q01",
+  "question": "What documentation does policy PA-APIX-01 mandate?",
+  "hops": 1,
+  "kind": "sop_lookup",
+  "expected_triples": [
+   [
+    "POL:PA-APIX-01",
+    "POLICY_REQUIRES",
+    "CRIT:CRIT-AF-DX"
+   ],
+   [
+    "POL:PA-APIX-01",
+    "POLICY_REQUIRES",
+    "CRIT:CRIT-WARFARIN-FAIL"
+   ],
+   [
+    "POL:PA-APIX-01",
+    "POLICY_REQUIRES",
+    "CRIT:CRIT-EGFR"
+   ]
+  ]
+ },
+ {
+  "id": "Q02",
+  "question": "What documentation does policy PA-XARE-02 mandate?",
+  "hops": 1,
+  "kind": "sop_lookup",
+  "expected_triples": [
+   [
+    "POL:PA-XARE-02",
+    "POLICY_REQUIRES",
+    "CRIT:CRIT-AF-DX"
+   ],
+   [
+    "POL:PA-XARE-02",
+    "POLICY_REQUIRES",
+    "CRIT:CRIT-CHADS"
+   ]
+  ]
+ },
+ {
+  "id": "Q03",
+  "question": "What documentation does policy PA-CARD-03 mandate?",
+  "hops": 1,
+  "kind": "sop_lookup",
+  "expected_triples": [
+   [
+    "POL:PA-CARD-03",
+    "POLICY_REQUIRES",
+    "CRIT:CRIT-QT"
+   ],
+   [
+    "POL:PA-CARD-03",
+    "POLICY_REQUIRES",
+    "CRIT:CRIT-AMIO-IND"
+   ]
+  ]
+ },
+ {
+  "id": "Q04",
+  "question": "In which conditions is metformin contraindicated?",
+  "hops": 1,
+  "kind": "sop_lookup",
+  "expected_triples": [
+   [
+    "DRUG:metformin",
+    "CONTRAINDICATED_IN",
+    "COND:N18.4"
+   ]
+  ]
+ },
+ {
+  "id": "Q05",
+  "question": "In which conditions is spironolactone contraindicated?",
+  "hops": 1,
+  "kind": "sop_lookup",
+  "expected_triples": [
+   [
+    "DRUG:spironolactone",
+    "CONTRAINDICATED_IN",
+    "COND:E87.5"
+   ]
+  ]
+ },
+ {
+  "id": "Q06",
+  "question": "Which drugs require dose adjustment in CKD stage 3?",
+  "hops": 1,
+  "kind": "sop_lookup",
+  "expected_triples": [
+   [
+    "DRUG:metformin",
+    "DOSE_ADJUST_IN",
+    "COND:N18.3"
+   ],
+   [
+    "DRUG:apixaban",
+    "DOSE_ADJUST_IN",
+    "COND:N18.3"
+   ],
+   [
+    "DRUG:rivaroxaban",
+    "DOSE_ADJUST_IN",
+    "COND:N18.3"
+   ],
+   [
+    "DRUG:digoxin",
+    "DOSE_ADJUST_IN",
+    "COND:N18.3"
+   ],
+   [
+    "DRUG:lisinopril",
+    "DOSE_ADJUST_IN",
+    "COND:N18.3"
+   ]
+  ]
+ },
+ {
+  "id": "Q07",
+  "question": "What does HIPAA de-identification standard 164.514 mandate?",
+  "hops": 1,
+  "kind": "sop_lookup",
+  "expected_triples": [
+   [
+    "POL:HIPAA-164.514",
+    "POLICY_REQUIRES",
+    "CRIT:CRIT-18ID"
+   ]
+  ]
+ },
+ {
+  "id": "Q08",
+  "question": "Is there a CYP-mediated interaction between Diflucan and Zocor?",
+  "hops": 2,
+  "kind": "multi_hop",
+  "expected_triples": [
+   [
+    "DRUG:fluconazole",
+    "INHIBITS",
+    "ENZ:CYP3A4"
+   ],
+   [
+    "DRUG:simvastatin",
+    "METABOLIZED_BY",
+    "ENZ:CYP3A4"
+   ]
+  ]
+ },
+ {
+  "id": "Q09",
+  "question": "Is there a CYP-mediated interaction between Biaxin and atorvastatin?",
+  "hops": 2,
+  "kind": "multi_hop",
+  "expected_triples": [
+   [
+    "DRUG:clarithromycin",
+    "INHIBITS",
+    "ENZ:CYP3A4"
+   ],
+   [
+    "DRUG:atorvastatin",
+    "METABOLIZED_BY",
+    "ENZ:CYP3A4"
+   ]
+  ]
+ },
+ {
+  "id": "Q10",
+  "question": "Is there a CYP-mediated interaction between ketoconazole and Eliquis?",
+  "hops": 2,
+  "kind": "multi_hop",
+  "expected_triples": [
+   [
+    "DRUG:ketoconazole",
+    "INHIBITS",
+    "ENZ:CYP3A4"
+   ],
+   [
+    "DRUG:apixaban",
+    "METABOLIZED_BY",
+    "ENZ:CYP3A4"
+   ]
+  ]
+ },
+ {
+  "id": "Q11",
+  "question": "Is there a CYP-mediated interaction between fluconazole and warfarin?",
+  "hops": 2,
+  "kind": "multi_hop",
+  "expected_triples": [
+   [
+    "DRUG:fluconazole",
+    "INHIBITS",
+    "ENZ:CYP2C9"
+   ],
+   [
+    "DRUG:warfarin",
+    "METABOLIZED_BY",
+    "ENZ:CYP2C9"
+   ]
+  ]
+ },
+ {
+  "id": "Q12",
+  "question": "Is there a CYP-mediated interaction between Cordarone and warfarin?",
+  "hops": 2,
+  "kind": "multi_hop",
+  "expected_triples": [
+   [
+    "DRUG:amiodarone",
+    "INHIBITS",
+    "ENZ:CYP2C9"
+   ],
+   [
+    "DRUG:warfarin",
+    "METABOLIZED_BY",
+    "ENZ:CYP2C9"
+   ]
+  ]
+ },
+ {
+  "id": "Q13",
+  "question": "Is there a CYP-mediated interaction between Prilosec and Plavix?",
+  "hops": 2,
+  "kind": "multi_hop",
+  "expected_triples": [
+   [
+    "DRUG:omeprazole",
+    "INHIBITS",
+    "ENZ:CYP2C19"
+   ],
+   [
+    "DRUG:clopidogrel",
+    "METABOLIZED_BY",
+    "ENZ:CYP2C19"
+   ]
+  ]
+ },
+ {
+  "id": "Q14",
+  "question": "Is there a CYP-mediated interaction between Biaxin and Xarelto?",
+  "hops": 2,
+  "kind": "multi_hop",
+  "expected_triples": [
+   [
+    "DRUG:clarithromycin",
+    "INHIBITS",
+    "ENZ:CYP3A4"
+   ],
+   [
+    "DRUG:rivaroxaban",
+    "METABOLIZED_BY",
+    "ENZ:CYP3A4"
+   ]
+  ]
+ },
+ {
+  "id": "Q15",
+  "question": "What documentation is needed for prior authorization of Eliquis?",
+  "hops": 2,
+  "kind": "multi_hop",
+  "expected_triples": [
+   [
+    "DRUG:apixaban",
+    "REQUIRES_PA",
+    "POL:PA-APIX-01"
+   ],
+   [
+    "POL:PA-APIX-01",
+    "POLICY_REQUIRES",
+    "CRIT:CRIT-AF-DX"
+   ],
+   [
+    "POL:PA-APIX-01",
+    "POLICY_REQUIRES",
+    "CRIT:CRIT-WARFARIN-FAIL"
+   ],
+   [
+    "POL:PA-APIX-01",
+    "POLICY_REQUIRES",
+    "CRIT:CRIT-EGFR"
+   ]
+  ]
+ },
+ {
+  "id": "Q16",
+  "question": "What documentation is needed for prior authorization of Xarelto?",
+  "hops": 2,
+  "kind": "multi_hop",
+  "expected_triples": [
+   [
+    "DRUG:rivaroxaban",
+    "REQUIRES_PA",
+    "POL:PA-XARE-02"
+   ],
+   [
+    "POL:PA-XARE-02",
+    "POLICY_REQUIRES",
+    "CRIT:CRIT-AF-DX"
+   ],
+   [
+    "POL:PA-XARE-02",
+    "POLICY_REQUIRES",
+    "CRIT:CRIT-CHADS"
+   ]
+  ]
+ },
+ {
+  "id": "Q17",
+  "question": "What does the policy governing clinical data sharing require?",
+  "hops": 2,
+  "kind": "multi_hop",
+  "expected_triples": [
+   [
+    "CONCEPT:CLINICAL-DATA-SHARING",
+    "GOVERNED_BY",
+    "POL:HIPAA-164.514"
+   ],
+   [
+    "POL:HIPAA-164.514",
+    "POLICY_REQUIRES",
+    "CRIT:CRIT-18ID"
+   ]
+  ]
+ },
+ {
+  "id": "Q18",
+  "question": "What prior authorization documentation applies to the monitoring that amiodarone requires?",
+  "hops": 3,
+  "kind": "multi_hop",
+  "expected_triples": [
+   [
+    "DRUG:amiodarone",
+    "REQUIRES_MONITORING",
+    "PROC:93000"
+   ],
+   [
+    "PROC:93000",
+    "REQUIRES_PA",
+    "POL:PA-CARD-03"
+   ],
+   [
+    "POL:PA-CARD-03",
+    "POLICY_REQUIRES",
+    "CRIT:CRIT-QT"
+   ],
+   [
+    "POL:PA-CARD-03",
+    "POLICY_REQUIRES",
+    "CRIT:CRIT-AMIO-IND"
+   ]
+  ]
+ },
+ {
+  "id": "Q19",
+  "question": "For a patient with CKD stage 3 on Eliquis, what dose adjustment and prior authorization criteria apply?",
+  "hops": 3,
+  "kind": "multi_hop",
+  "expected_triples": [
+   [
+    "DRUG:apixaban",
+    "DOSE_ADJUST_IN",
+    "COND:N18.3"
+   ],
+   [
+    "DRUG:apixaban",
+    "REQUIRES_PA",
+    "POL:PA-APIX-01"
+   ],
+   [
+    "POL:PA-APIX-01",
+    "POLICY_REQUIRES",
+    "CRIT:CRIT-AF-DX"
+   ]
+  ]
+ },
+ {
+  "id": "Q20",
+  "question": "For a patient with CKD stage 3 on Xarelto, what dose adjustment and prior authorization criteria apply?",
+  "hops": 3,
+  "kind": "multi_hop",
+  "expected_triples": [
+   [
+    "DRUG:rivaroxaban",
+    "DOSE_ADJUST_IN",
+    "COND:N18.3"
+   ],
+   [
+    "DRUG:rivaroxaban",
+    "REQUIRES_PA",
+    "POL:PA-XARE-02"
+   ],
+   [
+    "POL:PA-XARE-02",
+    "POLICY_REQUIRES",
+    "CRIT:CRIT-AF-DX"
+   ]
+  ]
+ },
+ {
+  "id": "Q21",
+  "question": "Which monitoring does warfarin require, and is there an enzyme inhibitor that interacts with warfarin's metabolism?",
+  "hops": 3,
+  "kind": "multi_hop",
+  "expected_triples": [
+   [
+    "DRUG:warfarin",
+    "REQUIRES_MONITORING",
+    "PROC:85610"
+   ],
+   [
+    "DRUG:warfarin",
+    "METABOLIZED_BY",
+    "ENZ:CYP2C9"
+   ],
+   [
+    "DRUG:fluconazole",
+    "INHIBITS",
+    "ENZ:CYP2C9"
+   ]
+  ]
+ },
+ {
+  "id": "Q22",
+  "question": "Digoxin is co-prescribed with amiodarone in CKD stage 3: what interaction and dosing risks exist?",
+  "hops": 3,
+  "kind": "multi_hop",
+  "expected_triples": [
+   [
+    "DRUG:digoxin",
+    "ADVERSE_INTERACTION",
+    "DRUG:amiodarone"
+   ],
+   [
+    "DRUG:digoxin",
+    "DOSE_ADJUST_IN",
+    "COND:N18.3"
+   ]
+  ]
+ }
+]

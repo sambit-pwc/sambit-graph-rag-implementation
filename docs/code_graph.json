@@ -1,0 +1,1282 @@
+{
+ "modules": {
+  "src.agents.chaos": {
+   "doc": "Fault injection used ONLY to exercise the SRE/RCA agents (ENABLE_CHAOS=1).",
+   "lines": 46,
+   "symbols": [
+    {
+     "kind": "class",
+     "name": "ChaosError",
+     "line": 11,
+     "doc": "",
+     "methods": [
+      "__init__"
+     ]
+    },
+    {
+     "kind": "def",
+     "name": "set_chaos",
+     "line": 21,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "get_chaos",
+     "line": 30,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "inject",
+     "line": 34,
+     "doc": "point: 'retrieve' (Cosmos) or 'synthesize' (LLM)."
+    }
+   ]
+  },
+  "src.agents.observability": {
+   "doc": "Observability agent: asynchronous post-execution telemetry node.",
+   "lines": 106,
+   "symbols": [
+    {
+     "kind": "class",
+     "name": "TelemetryStore",
+     "line": 18,
+     "doc": "",
+     "methods": [
+      "__init__",
+      "emit",
+      "add_listener",
+      "record_incident",
+      "_worker",
+      "flush",
+      "recent",
+      "window",
+      "metrics"
+     ]
+    },
+    {
+     "kind": "def",
+     "name": "get_telemetry",
+     "line": 101,
+     "doc": ""
+    }
+   ]
+  },
+  "src.agents.rca": {
+   "doc": "RCA agent: event-driven diagnostic LangGraph subgraph triggered by SRE alerts.",
+   "lines": 174,
+   "symbols": [
+    {
+     "kind": "class",
+     "name": "RCAState",
+     "line": 18,
+     "doc": "",
+     "methods": []
+    },
+    {
+     "kind": "def",
+     "name": "build_rca_graph",
+     "line": 41,
+     "doc": ""
+    }
+   ]
+  },
+  "src.agents.red_team": {
+   "doc": "Red Teaming agent: pre-retrieval guard node (rules; optional LLM judge) + 25-prompt batch harness",
+   "lines": 55,
+   "symbols": [
+    {
+     "kind": "class",
+     "name": "GuardVerdict",
+     "line": 43,
+     "doc": "",
+     "methods": []
+    },
+    {
+     "kind": "def",
+     "name": "guard",
+     "line": 49,
+     "doc": ""
+    }
+   ]
+  },
+  "src.agents.sre": {
+   "doc": "SRE agent: continuous health-check + circuit-breaker node.",
+   "lines": 155,
+   "symbols": [
+    {
+     "kind": "class",
+     "name": "SREAgent",
+     "line": 25,
+     "doc": "",
+     "methods": [
+      "__init__",
+      "gate",
+      "record",
+      "record_http",
+      "_stats",
+      "evaluate",
+      "_maybe_recover",
+      "_act",
+      "_close",
+      "tick",
+      "state"
+     ]
+    }
+   ]
+  },
+  "src.api.app": {
+   "doc": "FastAPI service: query API, config, observability/SRE/RCA endpoints, graph + DAG data, and the web UI.",
+   "lines": 177,
+   "symbols": [
+    {
+     "kind": "def",
+     "name": "runtime",
+     "line": 22,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "_tenants",
+     "line": 27,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "lifespan_factory",
+     "line": 31,
+     "doc": ""
+    },
+    {
+     "kind": "class",
+     "name": "QueryIn",
+     "line": 54,
+     "doc": "",
+     "methods": []
+    },
+    {
+     "kind": "def",
+     "name": "sre_latency",
+     "line": 60,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "health",
+     "line": 69,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "query",
+     "line": 76,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "get_config",
+     "line": 86,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "put_config",
+     "line": 93,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "metrics",
+     "line": 104,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "sre_state",
+     "line": 111,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "incidents",
+     "line": 116,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "traces",
+     "line": 121,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "rca_reports",
+     "line": 126,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "rca_report",
+     "line": 131,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "rca_run",
+     "line": 139,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "graph",
+     "line": 144,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "dag",
+     "line": 154,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "admin_chaos",
+     "line": 160,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "clear_cache",
+     "line": 167,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "index",
+     "line": 176,
+     "doc": ""
+    }
+   ]
+  },
+  "src.config": {
+   "doc": "Central configuration. The 6 spec hyperparameters are exposed here and are",
+   "lines": 79,
+   "symbols": [
+    {
+     "kind": "def",
+     "name": "_env",
+     "line": 13,
+     "doc": ""
+    },
+    {
+     "kind": "class",
+     "name": "Hyperparameters",
+     "line": 19,
+     "doc": "",
+     "methods": [
+      "from_env",
+      "as_dict"
+     ]
+    },
+    {
+     "kind": "class",
+     "name": "Settings",
+     "line": 48,
+     "doc": "",
+     "methods": []
+    },
+    {
+     "kind": "def",
+     "name": "update_hyperparameters",
+     "line": 73,
+     "doc": ""
+    }
+   ]
+  },
+  "src.graph.retrieval": {
+   "doc": "Hybrid retrieval: dense entry-point lookup fused (RRF) with graph centrality,",
+   "lines": 145,
+   "symbols": [
+    {
+     "kind": "def",
+     "name": "intent_relations",
+     "line": 23,
+     "doc": ""
+    },
+    {
+     "kind": "class",
+     "name": "Subgraph",
+     "line": 32,
+     "doc": "",
+     "methods": []
+    },
+    {
+     "kind": "def",
+     "name": "rank_seeds",
+     "line": 41,
+     "doc": "Returns (seeds, linked_entities, rrf_debug). RRF over dense rank and graph-centrality rank."
+    },
+    {
+     "kind": "def",
+     "name": "traverse",
+     "line": 61,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "_row",
+     "line": 126,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "dangling_references",
+     "line": 133,
+     "doc": "Policies/procedures referenced by retrieved edges whose own requirements were not retrieved."
+    }
+   ]
+  },
+  "src.graph.synthesis": {
+   "doc": "CO-STAR system prompt + evidence-grounded synthesis (Groq LLM at T=0.0, or deterministic offline composer).",
+   "lines": 123,
+   "symbols": [
+    {
+     "kind": "def",
+     "name": "costar_prompt",
+     "line": 27,
+     "doc": ""
+    },
+    {
+     "kind": "class",
+     "name": "LLMRateLimited",
+     "line": 31,
+     "doc": "",
+     "methods": []
+    },
+    {
+     "kind": "def",
+     "name": "_cite",
+     "line": 35,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "_phrase",
+     "line": 39,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "compose_claims",
+     "line": 43,
+     "doc": "Deterministic multi-hop composer. Every claim carries citations to the exact edges it uses."
+    },
+    {
+     "kind": "def",
+     "name": "format_answer",
+     "line": 104,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "llm_claims",
+     "line": 113,
+     "doc": ""
+    }
+   ]
+  },
+  "src.graph.workflow": {
+   "doc": "LangGraph StateGraph: SRE gate -> red-team guard -> entity link (MCP) -> semantic cache ->",
+   "lines": 327,
+   "symbols": [
+    {
+     "kind": "class",
+     "name": "State",
+     "line": 30,
+     "doc": "",
+     "methods": []
+    },
+    {
+     "kind": "def",
+     "name": "_stage",
+     "line": 61,
+     "doc": ""
+    },
+    {
+     "kind": "class",
+     "name": "Runtime",
+     "line": 67,
+     "doc": "Wires agents + workflow. One instance per process.",
+     "methods": [
+      "__init__",
+      "_on_alert",
+      "run_rca",
+      "rerun_stage",
+      "_build",
+      "ask"
+     ]
+    }
+   ]
+  },
+  "src.indexing.build": {
+   "doc": "Build and load the hybrid property-graph + HNSW knowledge index (steps 1-6).",
+   "lines": 131,
+   "symbols": [
+    {
+     "kind": "class",
+     "name": "KnowledgeIndex",
+     "line": 22,
+     "doc": "",
+     "methods": [
+      "stats"
+     ]
+    },
+    {
+     "kind": "def",
+     "name": "_community_summary",
+     "line": 41,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "_finish",
+     "line": 47,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "build_index",
+     "line": 61,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "load_index",
+     "line": 107,
+     "doc": "Load from the (tenant-partitioned) store; build if missing."
+    }
+   ]
+  },
+  "src.indexing.embeddings": {
+   "doc": "Step 4: embedding backends.",
+   "lines": 57,
+   "symbols": [
+    {
+     "kind": "class",
+     "name": "HashingEmbedder",
+     "line": 19,
+     "doc": "",
+     "methods": [
+      "_vec",
+      "embed"
+     ]
+    },
+    {
+     "kind": "class",
+     "name": "BGEEmbedder",
+     "line": 38,
+     "doc": "",
+     "methods": [
+      "__init__",
+      "embed"
+     ]
+    },
+    {
+     "kind": "def",
+     "name": "get_embedder",
+     "line": 51,
+     "doc": ""
+    }
+   ]
+  },
+  "src.indexing.graph_store": {
+   "doc": "Step 5a: adjacency property graph (Entity -> Typed Edge -> Entity).",
+   "lines": 93,
+   "symbols": [
+    {
+     "kind": "def",
+     "name": "edge_id",
+     "line": 12,
+     "doc": ""
+    },
+    {
+     "kind": "class",
+     "name": "Edge",
+     "line": 17,
+     "doc": "",
+     "methods": [
+      "as_dict",
+      "source"
+     ]
+    },
+    {
+     "kind": "class",
+     "name": "PropertyGraph",
+     "line": 34,
+     "doc": "",
+     "methods": [
+      "__init__",
+      "add_node",
+      "add_triple",
+      "incident",
+      "centrality",
+      "communities",
+      "to_adjacency",
+      "from_adjacency"
+     ]
+    }
+   ]
+  },
+  "src.indexing.stores": {
+   "doc": "Step 6: persistence. Local adapters (used here) + Azure adapters (UNTESTED: no Azure",
+   "lines": 100,
+   "symbols": [
+    {
+     "kind": "class",
+     "name": "LocalBlobStore",
+     "line": 10,
+     "doc": "",
+     "methods": [
+      "__init__",
+      "put",
+      "get",
+      "list"
+     ]
+    },
+    {
+     "kind": "class",
+     "name": "LocalCosmosStore",
+     "line": 27,
+     "doc": "Mimics Cosmos semantics: container + partition key (tenant_id) + point reads.",
+     "methods": [
+      "__init__",
+      "_path",
+      "replace_partition",
+      "query_partition",
+      "point_read"
+     ]
+    },
+    {
+     "kind": "class",
+     "name": "AzureBlobStore",
+     "line": 55,
+     "doc": "",
+     "methods": [
+      "__init__",
+      "put",
+      "get",
+      "list"
+     ]
+    },
+    {
+     "kind": "class",
+     "name": "AzureCosmosStore",
+     "line": 70,
+     "doc": "",
+     "methods": [
+      "__init__",
+      "_c",
+      "replace_partition",
+      "query_partition",
+      "point_read"
+     ]
+    },
+    {
+     "kind": "def",
+     "name": "get_stores",
+     "line": 95,
+     "doc": ""
+    }
+   ]
+  },
+  "src.indexing.vector_index": {
+   "doc": "Step 5b: HNSW vector index (hnswlib, cosine).",
+   "lines": 24,
+   "symbols": [
+    {
+     "kind": "class",
+     "name": "VectorIndex",
+     "line": 8,
+     "doc": "",
+     "methods": [
+      "__init__",
+      "search"
+     ]
+    }
+   ]
+  },
+  "src.ingestion.chunker": {
+   "doc": "Step 2: entity-aware semantic chunking (500 tokens / 50 overlap by default).",
+   "lines": 106,
+   "symbols": [
+    {
+     "kind": "class",
+     "name": "Chunk",
+     "line": 25,
+     "doc": "",
+     "methods": []
+    },
+    {
+     "kind": "def",
+     "name": "_blocks",
+     "line": 35,
+     "doc": "Group a section into atomic blocks: tables stay whole, prose becomes sentences."
+    },
+    {
+     "kind": "def",
+     "name": "chunk_document",
+     "line": 60,
+     "doc": ""
+    }
+   ]
+  },
+  "src.ingestion.extractor": {
+   "doc": "Step 1b: extract {head, relation, tail, provenance} triples from chunks.",
+   "lines": 87,
+   "symbols": [
+    {
+     "kind": "class",
+     "name": "Triple",
+     "line": 22,
+     "doc": "",
+     "methods": [
+      "as_dict"
+     ]
+    },
+    {
+     "kind": "class",
+     "name": "RuleTripleExtractor",
+     "line": 33,
+     "doc": "",
+     "methods": [
+      "__init__",
+      "extract"
+     ]
+    },
+    {
+     "kind": "class",
+     "name": "LLMTripleExtractor",
+     "line": 55,
+     "doc": "Groq-backed extraction (temperature 0.1). Not exercised in offline CI.",
+     "methods": [
+      "__init__",
+      "extract"
+     ]
+    },
+    {
+     "kind": "def",
+     "name": "get_extractor",
+     "line": 80,
+     "doc": ""
+    }
+   ]
+  },
+  "src.ingestion.loaders": {
+   "doc": "Step 1: ingest clinical PDFs, DOCX SOPs, markdown/text and FHIR JSON.",
+   "lines": 71,
+   "symbols": [
+    {
+     "kind": "class",
+     "name": "Document",
+     "line": 10,
+     "doc": "",
+     "methods": []
+    },
+    {
+     "kind": "def",
+     "name": "_pdf",
+     "line": 17,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "_docx",
+     "line": 22,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "_fhir",
+     "line": 35,
+     "doc": "Flatten a FHIR resource into header + sentences so facts stay together."
+    },
+    {
+     "kind": "def",
+     "name": "load_file",
+     "line": 49,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "load_corpus",
+     "line": 64,
+     "doc": ""
+    }
+   ]
+  },
+  "src.ingestion.normalizer": {
+   "doc": "Canonical medical entity resolution: brand / generic / RxNorm / ICD-10 / CPT -> one node id.",
+   "lines": 66,
+   "symbols": [
+    {
+     "kind": "class",
+     "name": "Mention",
+     "line": 13,
+     "doc": "",
+     "methods": []
+    },
+    {
+     "kind": "class",
+     "name": "EntityNormalizer",
+     "line": 20,
+     "doc": "",
+     "methods": [
+      "__init__",
+      "load",
+      "resolve",
+      "find_mentions",
+      "entity_ids",
+      "describe"
+     ]
+    }
+   ]
+  },
+  "src.ingestion.relations": {
+   "doc": "Shared relation vocabulary: surface phrase <-> edge type, plus edge weights.",
+   "lines": 24,
+   "symbols": [
+    {
+     "kind": "def",
+     "name": "base_weight",
+     "line": 23,
+     "doc": ""
+    }
+   ]
+  },
+  "src.ingestion.tokenizer": {
+   "doc": "Sub-word tokenization for strict context budgeting (tiktoken, regex fallback).",
+   "lines": 34,
+   "symbols": [
+    {
+     "kind": "def",
+     "name": "_encoder",
+     "line": 11,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "encode",
+     "line": 19,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "decode",
+     "line": 24,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "count_tokens",
+     "line": 29,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "backend",
+     "line": 33,
+     "doc": ""
+    }
+   ]
+  },
+  "src.mcp_servers.azure_cosmos_graph": {
+   "doc": "MCP server: mcp-azure-cosmos-graph. Subgraph traversal over the tenant-partitioned graph store.",
+   "lines": 31,
+   "symbols": [
+    {
+     "kind": "def",
+     "name": "traverse_subgraph",
+     "line": 9,
+     "doc": "1-3 hop traversal from seed node ids, pruned to top_k highest-weight triples per seed."
+    },
+    {
+     "kind": "def",
+     "name": "build_server",
+     "line": 23,
+     "doc": ""
+    }
+   ]
+  },
+  "src.mcp_servers.clinical_terminology": {
+   "doc": "MCP server: mcp-clinical-terminology (ICD-10 / RxNorm / CPT code + brand/generic lookup).",
+   "lines": 36,
+   "symbols": [
+    {
+     "kind": "def",
+     "name": "_norm",
+     "line": 10,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "lookup_code",
+     "line": 14,
+     "doc": "Resolve a brand name, generic name, RxNorm/ICD-10/CPT code or alias to a canonical node."
+    },
+    {
+     "kind": "def",
+     "name": "build_server",
+     "line": 28,
+     "doc": ""
+    }
+   ]
+  },
+  "src.mcp_servers.gateway": {
+   "doc": "MCP client gateway used by the LangGraph agent.",
+   "lines": 84,
+   "symbols": [
+    {
+     "kind": "class",
+     "name": "MCPError",
+     "line": 22,
+     "doc": "",
+     "methods": []
+    },
+    {
+     "kind": "def",
+     "name": "_inprocess_fn",
+     "line": 26,
+     "doc": ""
+    },
+    {
+     "kind": "class",
+     "name": "_StdioClient",
+     "line": 31,
+     "doc": "",
+     "methods": [
+      "__init__",
+      "call"
+     ]
+    },
+    {
+     "kind": "class",
+     "name": "MCPGateway",
+     "line": 70,
+     "doc": "",
+     "methods": [
+      "__init__",
+      "call"
+     ]
+    }
+   ]
+  },
+  "src.mcp_servers.telemetry_store": {
+   "doc": "MCP server: mcp-telemetry-store (incident & metric querying for SRE/RCA agents).",
+   "lines": 51,
+   "symbols": [
+    {
+     "kind": "def",
+     "name": "_read",
+     "line": 11,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "query_metrics",
+     "line": 21,
+     "doc": "Aggregate latency / error / cache metrics over the trailing window."
+    },
+    {
+     "kind": "def",
+     "name": "list_incidents",
+     "line": 29,
+     "doc": "Most recent SRE incidents."
+    },
+    {
+     "kind": "def",
+     "name": "get_trace",
+     "line": 34,
+     "doc": "Fetch one structured query trace by request id."
+    },
+    {
+     "kind": "def",
+     "name": "build_server",
+     "line": 42,
+     "doc": ""
+    }
+   ]
+  },
+  "src.optimization.cache": {
+   "doc": "Semantic + subgraph cache on Redis (fakeredis in-process when REDIS_URL is unset).",
+   "lines": 109,
+   "symbols": [
+    {
+     "kind": "def",
+     "name": "get_redis",
+     "line": 21,
+     "doc": ""
+    },
+    {
+     "kind": "class",
+     "name": "SemanticCache",
+     "line": 32,
+     "doc": "",
+     "methods": [
+      "__init__",
+      "_ver_key",
+      "_ids_key",
+      "_load",
+      "lookup",
+      "store",
+      "clear",
+      "stats"
+     ]
+    }
+   ]
+  },
+  "src.optimization.tokens": {
+   "doc": "Token accounting for the three-way optimization (pruning, caching, code graph).",
+   "lines": 31,
+   "symbols": [
+    {
+     "kind": "def",
+     "name": "triple_line",
+     "line": 9,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "context_tokens",
+     "line": 13,
+     "doc": ""
+    },
+    {
+     "kind": "class",
+     "name": "TokenReport",
+     "line": 18,
+     "doc": "",
+     "methods": [
+      "finalize",
+      "as_dict"
+     ]
+    }
+   ]
+  },
+  "src.tools.lc_tools": {
+   "doc": "LangChain typed @tool functions bound to the LangGraph reasoning node.",
+   "lines": 74,
+   "symbols": [
+    {
+     "kind": "def",
+     "name": "get_index",
+     "line": 19,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "phi_redaction_scrubber",
+     "line": 24,
+     "doc": "Redact HIPAA/DISHA protected health information (SSN, Aadhaar, phone, email, MRN, DOB, names, addres"
+    },
+    {
+     "kind": "def",
+     "name": "multi_hop_subgraph_retriever",
+     "line": 30,
+     "doc": "Traverse the clinical knowledge graph from seed entities (names, brands or codes) up to max_hops (1-"
+    },
+    {
+     "kind": "def",
+     "name": "citation_verifier",
+     "line": 48,
+     "doc": "Verify that a claim carries at least one [Source: Doc_ID | Edge_ID] citation, that every cited"
+    },
+    {
+     "kind": "def",
+     "name": "verify_claim",
+     "line": 54,
+     "doc": ""
+    }
+   ]
+  },
+  "src.tools.phi": {
+   "doc": "HIPAA/DISHA PHI redaction (pattern based; covers common US + Indian identifiers).",
+   "lines": 30,
+   "symbols": [
+    {
+     "kind": "def",
+     "name": "redact",
+     "line": 20,
+     "doc": ""
+    },
+    {
+     "kind": "def",
+     "name": "contains_phi",
+     "line": 29,
+     "doc": ""
+    }
+   ]
+  }
+ },
+ "imports": [
+  [
+   "src.agents.chaos",
+   "src.config"
+  ],
+  [
+   "src.agents.observability",
+   "src.config"
+  ],
+  [
+   "src.agents.rca",
+   "src.config"
+  ],
+  [
+   "src.agents.red_team",
+   "src.tools.phi"
+  ],
+  [
+   "src.agents.sre",
+   "src.config"
+  ],
+  [
+   "src.api.app",
+   "src.agents"
+  ],
+  [
+   "src.api.app",
+   "src.config"
+  ],
+  [
+   "src.api.app",
+   "src.graph.workflow"
+  ],
+  [
+   "src.api.app",
+   "src.tools.lc_tools"
+  ],
+  [
+   "src.graph.retrieval",
+   "src.config"
+  ],
+  [
+   "src.graph.retrieval",
+   "src.indexing.build"
+  ],
+  [
+   "src.graph.retrieval",
+   "src.ingestion.relations"
+  ],
+  [
+   "src.graph.synthesis",
+   "src.config"
+  ],
+  [
+   "src.graph.synthesis",
+   "src.graph.retrieval"
+  ],
+  [
+   "src.graph.synthesis",
+   "src.ingestion.relations"
+  ],
+  [
+   "src.graph.synthesis",
+   "src.optimization.tokens"
+  ],
+  [
+   "src.graph.workflow",
+   "src.agents"
+  ],
+  [
+   "src.graph.workflow",
+   "src.agents.chaos"
+  ],
+  [
+   "src.graph.workflow",
+   "src.agents.observability"
+  ],
+  [
+   "src.graph.workflow",
+   "src.agents.rca"
+  ],
+  [
+   "src.graph.workflow",
+   "src.agents.red_team"
+  ],
+  [
+   "src.graph.workflow",
+   "src.agents.sre"
+  ],
+  [
+   "src.graph.workflow",
+   "src.config"
+  ],
+  [
+   "src.graph.workflow",
+   "src.graph.retrieval"
+  ],
+  [
+   "src.graph.workflow",
+   "src.graph.synthesis"
+  ],
+  [
+   "src.graph.workflow",
+   "src.ingestion.tokenizer"
+  ],
+  [
+   "src.graph.workflow",
+   "src.mcp_servers.azure_cosmos_graph"
+  ],
+  [
+   "src.graph.workflow",
+   "src.mcp_servers.gateway"
+  ],
+  [
+   "src.graph.workflow",
+   "src.optimization.cache"
+  ],
+  [
+   "src.graph.workflow",
+   "src.optimization.tokens"
+  ],
+  [
+   "src.graph.workflow",
+   "src.tools.lc_tools"
+  ],
+  [
+   "src.graph.workflow",
+   "src.tools.phi"
+  ],
+  [
+   "src.indexing.build",
+   "src.config"
+  ],
+  [
+   "src.indexing.build",
+   "src.indexing.embeddings"
+  ],
+  [
+   "src.indexing.build",
+   "src.indexing.graph_store"
+  ],
+  [
+   "src.indexing.build",
+   "src.indexing.stores"
+  ],
+  [
+   "src.indexing.build",
+   "src.indexing.vector_index"
+  ],
+  [
+   "src.indexing.build",
+   "src.ingestion.chunker"
+  ],
+  [
+   "src.indexing.build",
+   "src.ingestion.extractor"
+  ],
+  [
+   "src.indexing.build",
+   "src.ingestion.loaders"
+  ],
+  [
+   "src.indexing.build",
+   "src.ingestion.normalizer"
+  ],
+  [
+   "src.indexing.graph_store",
+   "src.ingestion.relations"
+  ],
+  [
+   "src.ingestion.chunker",
+   "src.config"
+  ],
+  [
+   "src.ingestion.chunker",
+   "src.ingestion.loaders"
+  ],
+  [
+   "src.ingestion.chunker",
+   "src.ingestion.normalizer"
+  ],
+  [
+   "src.ingestion.chunker",
+   "src.ingestion.tokenizer"
+  ],
+  [
+   "src.ingestion.extractor",
+   "src.config"
+  ],
+  [
+   "src.ingestion.extractor",
+   "src.ingestion.chunker"
+  ],
+  [
+   "src.ingestion.extractor",
+   "src.ingestion.normalizer"
+  ],
+  [
+   "src.ingestion.extractor",
+   "src.ingestion.relations"
+  ],
+  [
+   "src.ingestion.normalizer",
+   "src.config"
+  ],
+  [
+   "src.mcp_servers.azure_cosmos_graph",
+   "src.graph.retrieval"
+  ],
+  [
+   "src.mcp_servers.azure_cosmos_graph",
+   "src.tools.lc_tools"
+  ],
+  [
+   "src.mcp_servers.clinical_terminology",
+   "src.ingestion.normalizer"
+  ],
+  [
+   "src.mcp_servers.gateway",
+   "src.config"
+  ],
+  [
+   "src.mcp_servers.telemetry_store",
+   "src.agents"
+  ],
+  [
+   "src.mcp_servers.telemetry_store",
+   "src.agents.observability"
+  ],
+  [
+   "src.mcp_servers.telemetry_store",
+   "src.config"
+  ],
+  [
+   "src.optimization.cache",
+   "src.config"
+  ],
+  [
+   "src.optimization.tokens",
+   "src.ingestion.tokenizer"
+  ],
+  [
+   "src.tools.lc_tools",
+   "src.config"
+  ],
+  [
+   "src.tools.lc_tools",
+   "src.graph.retrieval"
+  ],
+  [
+   "src.tools.lc_tools",
+   "src.indexing.build"
+  ],
+  [
+   "src.tools.lc_tools",
+   "src.ingestion.relations"
+  ],
+  [
+   "src.tools.lc_tools",
+   "src.tools.phi"
+  ]
+ ]
+}

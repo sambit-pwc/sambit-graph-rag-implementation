@@ -1,0 +1,439 @@
+[
+ {
+  "id": "DRUG:warfarin",
+  "type": "Drug",
+  "name": "warfarin",
+  "aliases": [
+   "Coumadin",
+   "Jantoven",
+   "RxNorm 11289"
+  ],
+  "codes": {
+   "rxnorm": "11289"
+  }
+ },
+ {
+  "id": "DRUG:fluconazole",
+  "type": "Drug",
+  "name": "fluconazole",
+  "aliases": [
+   "Diflucan",
+   "RxNorm 4450"
+  ],
+  "codes": {
+   "rxnorm": "4450"
+  }
+ },
+ {
+  "id": "DRUG:ketoconazole",
+  "type": "Drug",
+  "name": "ketoconazole",
+  "aliases": [
+   "Nizoral",
+   "RxNorm 6135"
+  ],
+  "codes": {
+   "rxnorm": "6135"
+  }
+ },
+ {
+  "id": "DRUG:clarithromycin",
+  "type": "Drug",
+  "name": "clarithromycin",
+  "aliases": [
+   "Biaxin",
+   "RxNorm 21212"
+  ],
+  "codes": {
+   "rxnorm": "21212"
+  }
+ },
+ {
+  "id": "DRUG:simvastatin",
+  "type": "Drug",
+  "name": "simvastatin",
+  "aliases": [
+   "Zocor",
+   "RxNorm 36567"
+  ],
+  "codes": {
+   "rxnorm": "36567"
+  }
+ },
+ {
+  "id": "DRUG:atorvastatin",
+  "type": "Drug",
+  "name": "atorvastatin",
+  "aliases": [
+   "Lipitor",
+   "RxNorm 83367"
+  ],
+  "codes": {
+   "rxnorm": "83367"
+  }
+ },
+ {
+  "id": "DRUG:metformin",
+  "type": "Drug",
+  "name": "metformin",
+  "aliases": [
+   "Glucophage",
+   "RxNorm 6809"
+  ],
+  "codes": {
+   "rxnorm": "6809"
+  }
+ },
+ {
+  "id": "DRUG:lisinopril",
+  "type": "Drug",
+  "name": "lisinopril",
+  "aliases": [
+   "Prinivil",
+   "Zestril",
+   "RxNorm 29046"
+  ],
+  "codes": {
+   "rxnorm": "29046"
+  }
+ },
+ {
+  "id": "DRUG:spironolactone",
+  "type": "Drug",
+  "name": "spironolactone",
+  "aliases": [
+   "Aldactone",
+   "RxNorm 9997"
+  ],
+  "codes": {
+   "rxnorm": "9997"
+  }
+ },
+ {
+  "id": "DRUG:apixaban",
+  "type": "Drug",
+  "name": "apixaban",
+  "aliases": [
+   "Eliquis",
+   "RxNorm 1364430"
+  ],
+  "codes": {
+   "rxnorm": "1364430"
+  }
+ },
+ {
+  "id": "DRUG:rivaroxaban",
+  "type": "Drug",
+  "name": "rivaroxaban",
+  "aliases": [
+   "Xarelto",
+   "RxNorm 1114195"
+  ],
+  "codes": {
+   "rxnorm": "1114195"
+  }
+ },
+ {
+  "id": "DRUG:amiodarone",
+  "type": "Drug",
+  "name": "amiodarone",
+  "aliases": [
+   "Pacerone",
+   "Cordarone",
+   "RxNorm 703"
+  ],
+  "codes": {
+   "rxnorm": "703"
+  }
+ },
+ {
+  "id": "DRUG:digoxin",
+  "type": "Drug",
+  "name": "digoxin",
+  "aliases": [
+   "Lanoxin",
+   "RxNorm 3407"
+  ],
+  "codes": {
+   "rxnorm": "3407"
+  }
+ },
+ {
+  "id": "DRUG:clopidogrel",
+  "type": "Drug",
+  "name": "clopidogrel",
+  "aliases": [
+   "Plavix",
+   "RxNorm 32968"
+  ],
+  "codes": {
+   "rxnorm": "32968"
+  }
+ },
+ {
+  "id": "DRUG:omeprazole",
+  "type": "Drug",
+  "name": "omeprazole",
+  "aliases": [
+   "Prilosec",
+   "RxNorm 7646"
+  ],
+  "codes": {
+   "rxnorm": "7646"
+  }
+ },
+ {
+  "id": "COND:N18.3",
+  "type": "Condition",
+  "name": "chronic kidney disease stage 3",
+  "aliases": [
+   "CKD stage 3",
+   "CKD3",
+   "moderate renal impairment",
+   "ICD-10 N18.3",
+   "N18.3"
+  ],
+  "codes": {
+   "icd10": "N18.3"
+  }
+ },
+ {
+  "id": "COND:N18.4",
+  "type": "Condition",
+  "name": "chronic kidney disease stage 4",
+  "aliases": [
+   "CKD stage 4",
+   "CKD4",
+   "ICD-10 N18.4",
+   "N18.4"
+  ],
+  "codes": {
+   "icd10": "N18.4"
+  }
+ },
+ {
+  "id": "COND:E11.9",
+  "type": "Condition",
+  "name": "type 2 diabetes mellitus",
+  "aliases": [
+   "T2DM",
+   "type 2 diabetes",
+   "ICD-10 E11.9",
+   "E11.9"
+  ],
+  "codes": {
+   "icd10": "E11.9"
+  }
+ },
+ {
+  "id": "COND:I48.91",
+  "type": "Condition",
+  "name": "atrial fibrillation",
+  "aliases": [
+   "AF",
+   "AFib",
+   "ICD-10 I48.91",
+   "I48.91"
+  ],
+  "codes": {
+   "icd10": "I48.91"
+  }
+ },
+ {
+  "id": "COND:E87.5",
+  "type": "Condition",
+  "name": "hyperkalemia",
+  "aliases": [
+   "high potassium",
+   "ICD-10 E87.5",
+   "E87.5"
+  ],
+  "codes": {
+   "icd10": "E87.5"
+  }
+ },
+ {
+  "id": "COND:E78.5",
+  "type": "Condition",
+  "name": "hyperlipidemia",
+  "aliases": [
+   "high cholesterol",
+   "ICD-10 E78.5",
+   "E78.5"
+  ],
+  "codes": {
+   "icd10": "E78.5"
+  }
+ },
+ {
+  "id": "COND:I50.9",
+  "type": "Condition",
+  "name": "heart failure",
+  "aliases": [
+   "HF",
+   "CHF",
+   "ICD-10 I50.9",
+   "I50.9"
+  ],
+  "codes": {
+   "icd10": "I50.9"
+  }
+ },
+ {
+  "id": "ENZ:CYP3A4",
+  "type": "Enzyme",
+  "name": "CYP3A4",
+  "aliases": [],
+  "codes": {}
+ },
+ {
+  "id": "ENZ:CYP2C9",
+  "type": "Enzyme",
+  "name": "CYP2C9",
+  "aliases": [],
+  "codes": {}
+ },
+ {
+  "id": "ENZ:CYP2C19",
+  "type": "Enzyme",
+  "name": "CYP2C19",
+  "aliases": [],
+  "codes": {}
+ },
+ {
+  "id": "PROC:93000",
+  "type": "Procedure",
+  "name": "electrocardiogram",
+  "aliases": [
+   "ECG",
+   "EKG",
+   "CPT 93000"
+  ],
+  "codes": {
+   "cpt": "93000"
+  }
+ },
+ {
+  "id": "PROC:85610",
+  "type": "Procedure",
+  "name": "INR prothrombin time test",
+  "aliases": [
+   "INR test",
+   "CPT 85610"
+  ],
+  "codes": {
+   "cpt": "85610"
+  }
+ },
+ {
+  "id": "POL:PA-APIX-01",
+  "type": "Policy",
+  "name": "prior authorization policy PA-APIX-01",
+  "aliases": [
+   "PA-APIX-01"
+  ],
+  "codes": {}
+ },
+ {
+  "id": "POL:PA-XARE-02",
+  "type": "Policy",
+  "name": "prior authorization policy PA-XARE-02",
+  "aliases": [
+   "PA-XARE-02"
+  ],
+  "codes": {}
+ },
+ {
+  "id": "POL:PA-CARD-03",
+  "type": "Policy",
+  "name": "prior authorization policy PA-CARD-03",
+  "aliases": [
+   "PA-CARD-03"
+  ],
+  "codes": {}
+ },
+ {
+  "id": "POL:HIPAA-164.514",
+  "type": "Policy",
+  "name": "HIPAA de-identification standard 164.514",
+  "aliases": [
+   "HIPAA 164.514",
+   "HIPAA-164.514"
+  ],
+  "codes": {}
+ },
+ {
+  "id": "POL:DISHA-PHI",
+  "type": "Policy",
+  "name": "DISHA digital health data protection provisions",
+  "aliases": [
+   "DISHA"
+  ],
+  "codes": {}
+ },
+ {
+  "id": "CRIT:CRIT-AF-DX",
+  "type": "Criterion",
+  "name": "documented atrial fibrillation diagnosis",
+  "aliases": [],
+  "codes": {}
+ },
+ {
+  "id": "CRIT:CRIT-WARFARIN-FAIL",
+  "type": "Criterion",
+  "name": "failed or contraindicated warfarin therapy",
+  "aliases": [],
+  "codes": {}
+ },
+ {
+  "id": "CRIT:CRIT-EGFR",
+  "type": "Criterion",
+  "name": "recent eGFR renal function result",
+  "aliases": [],
+  "codes": {}
+ },
+ {
+  "id": "CRIT:CRIT-CHADS",
+  "type": "Criterion",
+  "name": "CHA2DS2-VASc score of 2 or higher",
+  "aliases": [],
+  "codes": {}
+ },
+ {
+  "id": "CRIT:CRIT-QT",
+  "type": "Criterion",
+  "name": "baseline QT interval measurement",
+  "aliases": [],
+  "codes": {}
+ },
+ {
+  "id": "CRIT:CRIT-AMIO-IND",
+  "type": "Criterion",
+  "name": "documented ventricular arrhythmia indication",
+  "aliases": [],
+  "codes": {}
+ },
+ {
+  "id": "CRIT:CRIT-18ID",
+  "type": "Criterion",
+  "name": "removal of all 18 HIPAA identifiers",
+  "aliases": [],
+  "codes": {}
+ },
+ {
+  "id": "CRIT:CRIT-CONSENT",
+  "type": "Criterion",
+  "name": "documented patient consent for data sharing",
+  "aliases": [],
+  "codes": {}
+ },
+ {
+  "id": "CONCEPT:CLINICAL-DATA-SHARING",
+  "type": "Concept",
+  "name": "clinical data sharing for analytics",
+  "aliases": [
+   "clinical data sharing"
+  ],
+  "codes": {}
+ }
+]

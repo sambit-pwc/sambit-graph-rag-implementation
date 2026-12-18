@@ -1,0 +1,23 @@
+{
+  "resourceType": "MedicationKnowledge",
+  "id": "mk-warfarin",
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "11289",
+        "display": "warfarin"
+      }
+    ]
+  },
+  "synonym": [
+    "Coumadin",
+    "Jantoven"
+  ],
+  "relatedMedicationKnowledge": [],
+  "x-statements": [
+    "Jantoven is metabolized by CYP2C9.",
+    "Coumadin has an adverse interaction with fluconazole.",
+    "Coumadin requires monitoring with INR prothrombin time test."
+  ]
+}

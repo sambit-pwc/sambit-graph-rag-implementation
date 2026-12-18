@@ -1,0 +1,21 @@
+{
+  "resourceType": "MedicationKnowledge",
+  "id": "mk-metformin",
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "6809",
+        "display": "metformin"
+      }
+    ]
+  },
+  "synonym": [
+    "Glucophage"
+  ],
+  "relatedMedicationKnowledge": [],
+  "x-statements": [
+    "Glucophage is contraindicated in chronic kidney disease stage 4.",
+    "metformin requires dose adjustment in moderate renal impairment."
+  ]
+}

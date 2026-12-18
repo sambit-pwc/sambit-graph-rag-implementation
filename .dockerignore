@@ -1,0 +1,4 @@
+.git
+var
+tests/load/results
+__pycache__

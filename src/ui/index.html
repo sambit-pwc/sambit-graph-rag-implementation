@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Healthcare Graph RAG</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#0f172a;--panel:#1e293b;--ink:#e2e8f0;--mut:#94a3b8;--acc:#38bdf8;--ok:#4ade80;--bad:#f87171;--warn:#fbbf24}
+*{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:10px 16px;background:#111c33;display:flex;gap:16px;align-items:center}
+header h1{font-size:16px;margin:0}nav button{background:none;border:0;color:var(--mut);padding:8px 12px;cursor:pointer;font-size:14px}
+nav button.on{color:var(--acc);border-bottom:2px solid var(--acc)}
+main{padding:16px}.tab{display:none}.tab.on{display:block}
+.card{background:var(--panel);border-radius:8px;padding:12px;margin-bottom:12px}
+textarea{width:100%;background:#0b1224;color:var(--ink);border:1px solid #334155;border-radius:6px;padding:8px;font:inherit}
+button.go{background:var(--acc);color:#04202f;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;font-weight:600}
+pre{white-space:pre-wrap;word-break:break-word;margin:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.kpi b{display:block;font-size:20px}.kpi span{color:var(--mut);font-size:12px}.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+#g3d{height:620px;background:#020617;border-radius:8px}table{width:100%;border-collapse:collapse}td,th{padding:4px 6px;border-bottom:1px solid #334155;text-align:left;font-size:12px}
+select,input{background:#0b1224;color:var(--ink);border:1px solid #334155;border-radius:6px;padding:6px}
+</style></head><body>
+<header><h1>Healthcare Graph RAG &middot; Clinical &amp; Regulatory Engine</h1>
+<nav><button data-t="q" class="on">Query</button><button data-t="g">3D Knowledge Graph</button><button data-t="d">LangGraph DAG</button><button data-t="o">Observability / SRE / RCA</button></nav>
+<span style="margin-left:auto;color:var(--mut)" id="hl"></span></header>
+<main>
+<section id="q" class="tab on"><div class="card">
+ <label>Tenant <select id="tenant"></select></label>
+ <textarea id="qi" rows="3">Is there a CYP-mediated interaction between Diflucan and simvastatin?</textarea><br><br>
+ <button class="go" id="ask">Ask</button> <span id="qs" style="color:var(--mut)"></span></div>
+ <div class="card"><pre id="ans">Answers appear here with [Source: Doc_ID | Edge_ID] citations.</pre></div>
+ <div class="card"><b>Run details</b><pre id="meta"></pre></div></section>
+<section id="g" class="tab"><div class="card">Drag to rotate, scroll to zoom, hover a node/edge. Evidence edges from the last query are highlighted.
+ <div id="g3d"></div></div></section>
+<section id="d" class="tab"><div class="card"><b>Main LangGraph (StateGraph)</b><div class="mermaid" id="dagm">loading…</div></div>
+ <div class="card"><b>RCA diagnostic subgraph</b><div class="mermaid" id="dagr">loading…</div></div></section>
+<section id="o" class="tab"><div class="grid" id="kpis"></div>
+ <div class="card"><b>SRE state</b><pre id="sre"></pre></div>
+ <div class="card"><b>Incidents</b><table id="inc"></table></div>
+ <div class="card"><b>RCA reports</b> <button class="go" id="rcab">Run RCA now</button><div id="rcal"></div><pre id="rcam"></pre></div></section>
+</main>
+<script src="https://unpkg.com/3d-force-graph"></script>
+<script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+mermaid.initialize({startOnLoad:false,theme:"dark"});
+const $=s=>document.querySelector(s), j=async(u,o)=>(await fetch(u,o)).json();
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,.tab").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("#"+b.dataset.t).classList.add("on");
+ if(b.dataset.t==="g")loadGraph(); if(b.dataset.t==="d")loadDag();});
+let evidence=new Set(), G=null;
+const h=await j("/health"); $("#hl").textContent=`LLM: ${h.llm} · MCP: ${h.mcp_transport} · breaker: ${h.breaker}`;
+h.tenants.forEach(t=>$("#tenant").add(new Option(t,t)));
+$("#ask").onclick=async()=>{$("#qs").textContent="running…";const r=await fetch("/query",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({query:$("#qi").value,tenant_id:$("#tenant").value})});
+ const d=await r.json();$("#qs").textContent=`${d.status} · ${d.latency_ms} ms`;$("#ans").textContent=d.answer||d.detail;
+ evidence=new Set((d.evidence||[]).map(e=>e.edge_id));
+ $("#meta").textContent=JSON.stringify({status:d.status,cache_hit:d.cache_hit,hops_used:d.hops_used,faithfulness:d.faithfulness,tokens:d.tokens,stage_ms:d.stage_ms,sre:d.sre,guard:d.guard_category},null,1);};
+async function loadGraph(){const d=await j("/graph?tenant_id="+$("#tenant").value);const col={Drug:"#38bdf8",Condition:"#f87171",Enzyme:"#fbbf24",Policy:"#a78bfa",Criterion:"#4ade80",Procedure:"#fb923c",Concept:"#e2e8f0"};
+ if(typeof ForceGraph3D==="undefined"){$("#g3d").textContent="3d-force-graph failed to load (CDN blocked?). Graph JSON: /graph";return;}
+ G=G||ForceGraph3D()($("#g3d")).backgroundColor("#020617");
+ G.graphData(d).nodeLabel(n=>`${n.name} (${n.type})`).nodeColor(n=>col[n.type]||"#fff").nodeVal(4)
+  .linkLabel(l=>l.relation).linkColor(l=>evidence.has(l.edge_id)?"#ffffff":"#475569").linkWidth(l=>evidence.has(l.edge_id)?2.5:0.4)
+  .linkDirectionalArrowLength(3).linkDirectionalParticles(l=>evidence.has(l.edge_id)?3:0).width($("#g3d").clientWidth).height(620);}
+async function loadDag(){for(const [id,w] of [["dagm","main"],["dagr","rca"]]){const t=await (await fetch("/dag?which="+w)).text();
+ const {svg}=await mermaid.render("m"+id,t);$("#"+id).innerHTML=svg;}}
+const f=(v,s="")=>v==null?"–":v+s;
+async function refresh(){const m=await j("/metrics"),r=m.rolling||{};
+ const k=[["P95 latency",f(r.p95_ms," ms"),r.p95_ms<2500],["Error rate",f(r.error_rate),r.error_rate<0.01],["Cache hit ratio",f(r.cache_hit_ratio),true],
+  ["Faithfulness",f(r.faithfulness),r.faithfulness==null||r.faithfulness>=0.95],["Entity recall (proxy)",f(r.entity_recall_proxy),true],["Token reduction",f(r.token_reduction_pct,"%"),r.token_reduction_pct>=40],["Requests (window)",f(r.n),true],["Blocked (guard)",f(r.blocked),true]];
+ $("#kpis").innerHTML=k.map(([a,b,ok])=>`<div class="card kpi"><b class="${ok?"ok":"bad"}">${b}</b><span>${a}</span></div>`).join("");
+ $("#sre").textContent=JSON.stringify(m.sre,null,1);
+ const inc=await j("/incidents");$("#inc").innerHTML="<tr><th>incident</th><th>event</th><th>trigger</th><th>value</th><th>action</th><th>status</th></tr>"+inc.slice(-12).reverse().map(i=>`<tr><td>${i.incident_id}</td><td>${i.event}</td><td>${i.trigger}</td><td>${i.metric_value}</td><td>${i.runbook_action}</td><td>${i.status}</td></tr>`).join("");
+ const rc=await j("/rca/reports");$("#rcal").innerHTML=rc.map(x=>`<div><a href="#" data-i="${x.incident_id}" style="color:var(--acc)">${x.incident_id}</a></div>`).join("");
+ document.querySelectorAll("#rcal a").forEach(a=>a.onclick=async e=>{e.preventDefault();$("#rcam").textContent=await (await fetch("/rca/reports/"+a.dataset.i)).text();});}
+$("#rcab").onclick=async()=>{await j("/rca/run",{method:"POST"});refresh();};
+refresh();setInterval(refresh,3000);
+</script></body></html>
